@@ -82,9 +82,12 @@ BuildRequires:  perl-interpreter
 BuildRequires:  python3-devel
 BuildRequires:  python3-pyyaml
 BuildRequires:  python-srpm-macros
+BuildRequires:  rust, rust-src, bindgen, rustfmt, clippy
 
 # Indexes 0-9 are reserved for the kernel.
-Source0:        https://github.com/CachyOS/linux/archive/refs/tags/%{_tag}.tar.gz
+# Release asset rather than the archive GitHub generates on the fly: codeload
+# answers 429 to Actions runners. The asset unpacks to <tag>/, not linux-<tag>/.
+Source0:        https://github.com/CachyOS/linux/releases/download/%{_tag}/%{_tag}.tar.gz
 Source1:        https://raw.githubusercontent.com/CachyOS/linux-cachyos/master/linux-cachyos/config
 
 Patch0:         %{_patch_src}/sched/0001-bore-cachy.patch
@@ -93,7 +96,7 @@ Patch0:         %{_patch_src}/sched/0001-bore-cachy.patch
     The meta package for %{name}.
 
 %prep
-%setup -q -n linux-%{_tag}
+%setup -q -n %{_tag}
 %autopatch -p1 -v
 
     cp %{SOURCE1} .config
