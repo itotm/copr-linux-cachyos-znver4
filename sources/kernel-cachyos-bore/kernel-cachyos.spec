@@ -17,8 +17,8 @@
 # the action did not pass the overrides.
 %global _basekver 7.4
 %global _stablekver 0
-%global _cachyosrel 4
-%global _tag cachyos-7.4.0-4
+%global _cachyosrel 5
+%global _tag cachyos-7.4.0-5
 %define _rpmver %{version}-%{release}
 %define _kver %{_rpmver}.%{_arch}
 
